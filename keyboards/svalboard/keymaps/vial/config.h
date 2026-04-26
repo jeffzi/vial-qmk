@@ -23,3 +23,7 @@
 // Shorten the unlock timeout (needs mod in `quantum/vial.c`; without
 // it the override doesn't work)
 #define VIAL_UNLOCK_COUNTER_MAX 12
+
+#ifdef SVALBOARD_UNICODE_ENABLE
+#    define UNICODE_SELECTED_MODES UNICODE_MODE_MACOS, UNICODE_MODE_LINUX, UNICODE_MODE_WINCOMPOSE
+#endif

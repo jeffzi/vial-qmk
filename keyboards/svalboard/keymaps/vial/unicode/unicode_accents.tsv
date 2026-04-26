@@ -1,0 +1,74 @@
+id	short_name	title	lower	upper	languages
+A_ACUTE	Á\ná	A with acute (á/Á)	00E1	00C1	czech,slovak,hungarian,icelandic,irish,portuguese,spanish
+A_GRAVE	À\nà	A with grave (à/À)	00E0	00C0	french,italian,portuguese,welsh
+A_CIRCUMFLEX	Â\nâ	A with circumflex (â/Â)	00E2	00C2	french,portuguese,welsh
+A_DIAERESIS	Ä\nä	A with diaeresis (ä/Ä)	00E4	00C4	german,swedish,estonian,slovak
+A_TILDE	Ã\nã	A with tilde (ã/Ã)	00E3	00C3	portuguese
+A_RING	Å\nå	A with ring (å/Å)	00E5	00C5	danish,norwegian,swedish
+AE	Æ\næ	AE ligature (æ/Æ)	00E6	00C6	danish,norwegian,icelandic,french
+C_CEDILLA	Ç\nç	C with cedilla (ç/Ç)	00E7	00C7	french,portuguese,turkish
+E_ACUTE	É\né	E with acute (é/É)	00E9	00C9	czech,slovak,hungarian,icelandic,irish,french,italian,portuguese,spanish,dutch
+E_GRAVE	È\nè	E with grave (è/È)	00E8	00C8	french,italian,welsh
+E_CIRCUMFLEX	Ê\nê	E with circumflex (ê/Ê)	00EA	00CA	french,portuguese,welsh
+E_DIAERESIS	Ë\në	E with diaeresis (ë/Ë)	00EB	00CB	french,dutch
+I_ACUTE	Í\ní	I with acute (í/Í)	00ED	00CD	czech,slovak,hungarian,icelandic,irish,portuguese,spanish
+I_GRAVE	Ì\nì	I with grave (ì/Ì)	00EC	00CC	italian,welsh
+I_CIRCUMFLEX	Î\nî	I with circumflex (î/Î)	00EE	00CE	french,romanian,welsh
+I_DIAERESIS	Ï\nï	I with diaeresis (ï/Ï)	00EF	00CF	french,dutch,welsh
+N_TILDE	Ñ\nñ	N with tilde (ñ/Ñ)	00F1	00D1	spanish
+O_ACUTE	Ó\nó	O with acute (ó/Ó)	00F3	00D3	czech,slovak,polish,hungarian,icelandic,irish,portuguese,spanish
+O_GRAVE	Ò\nò	O with grave (ò/Ò)	00F2	00D2	italian,welsh
+O_CIRCUMFLEX	Ô\nô	O with circumflex (ô/Ô)	00F4	00D4	french,portuguese,slovak,welsh
+O_DIAERESIS	Ö\nö	O with diaeresis (ö/Ö)	00F6	00D6	german,swedish,estonian,hungarian,icelandic,turkish
+O_TILDE	Õ\nõ	O with tilde (õ/Õ)	00F5	00D5	portuguese,estonian
+O_SLASH	Ø\nø	O with stroke (ø/Ø)	00F8	00D8	danish,norwegian
+OE	Œ\nœ	OE ligature (œ/Œ)	0153	0152	french
+U_ACUTE	Ú\nú	U with acute (ú/Ú)	00FA	00DA	czech,slovak,hungarian,icelandic,irish,portuguese,spanish
+U_GRAVE	Ù\nù	U with grave (ù/Ù)	00F9	00D9	french,italian,welsh
+U_CIRCUMFLEX	Û\nû	U with circumflex (û/Û)	00FB	00DB	french,welsh
+U_DIAERESIS	Ü\nü	U with diaeresis (ü/Ü)	00FC	00DC	german,hungarian,turkish,estonian,spanish
+Y_ACUTE	Ý\ný	Y with acute (ý/Ý)	00FD	00DD	czech,slovak,icelandic
+Y_DIAERESIS	Ÿ\nÿ	Y with diaeresis (ÿ/Ÿ)	00FF	0178	french
+SHARP_S	ẞ\nß	German sharp S (ß/ẞ)	00DF	1E9E	german
+C_CARON	Č\nč	C with caron (č/Č)	010D	010C	czech,slovak,slovenian,croatian,lithuanian,latvian,estonian
+D_CARON	Ď\nď	D with caron (ď/Ď)	010F	010E	czech,slovak,slovenian
+E_CARON	Ě\ně	E with caron (ě/Ě)	011B	011A	czech
+L_CARON	Ľ\nľ	L with caron (ľ/Ľ)	013E	013D	slovak
+N_CARON	Ň\nň	N with caron (ň/Ň)	0148	0147	czech,slovak,slovenian
+R_CARON	Ř\nř	R with caron (ř/Ř)	0159	0158	czech
+S_CARON	Š\nš	S with caron (š/Š)	0161	0160	czech,slovak,slovenian,croatian,lithuanian,latvian,estonian
+T_CARON	Ť\nť	T with caron (ť/Ť)	0165	0164	czech,slovak
+Z_CARON	Ž\nž	Z with caron (ž/Ž)	017E	017D	czech,slovak,slovenian,croatian,lithuanian,latvian,estonian
+C_ACUTE	Ć\nć	C with acute (ć/Ć)	0107	0106	polish,croatian
+L_ACUTE	Ĺ\nĺ	L with acute (ĺ/Ĺ)	013A	0139	slovak
+N_ACUTE	Ń\nń	N with acute (ń/Ń)	0144	0143	polish
+R_ACUTE	Ŕ\nŕ	R with acute (ŕ/Ŕ)	0155	0154	slovak
+S_ACUTE	Ś\nś	S with acute (ś/Ś)	015B	015A	polish
+Z_ACUTE	Ź\nź	Z with acute (ź/Ź)	017A	0179	polish
+A_OGONEK	Ą\ną	A with ogonek (ą/Ą)	0105	0104	polish,lithuanian
+E_OGONEK	Ę\nę	E with ogonek (ę/Ę)	0119	0118	polish,lithuanian
+I_OGONEK	Į\nį	I with ogonek (į/Į)	012F	012E	lithuanian
+U_OGONEK	Ų\nų	U with ogonek (ų/Ų)	0173	0172	lithuanian
+A_MACRON	Ā\nā	A with macron (ā/Ā)	0101	0100	latvian
+E_MACRON	Ē\nē	E with macron (ē/Ē)	0113	0112	latvian
+I_MACRON	Ī\nī	I with macron (ī/Ī)	012B	012A	latvian
+U_MACRON	Ū\nū	U with macron (ū/Ū)	016B	016A	latvian,lithuanian
+O_DOUBLE_ACUTE	Ő\nő	O with double acute (ő/Ő)	0151	0150	hungarian
+U_DOUBLE_ACUTE	Ű\nű	U with double acute (ű/Ű)	0171	0170	hungarian
+E_DOT	Ė\nė	E with dot above (ė/Ė)	0117	0116	lithuanian
+Z_DOT	Ż\nż	Z with dot above (ż/Ż)	017C	017B	polish
+D_STROKE	Đ\nđ	D with stroke (đ/Đ)	0111	0110	croatian
+L_STROKE	Ł\nł	L with stroke (ł/Ł)	0142	0141	polish
+A_BREVE	Ă\nă	A with breve (ă/Ă)	0103	0102	romanian
+G_CEDILLA	Ģ\nģ	G with cedilla (ģ/Ģ)	0123	0122	latvian
+K_CEDILLA	Ķ\nķ	K with cedilla (ķ/Ķ)	0137	0136	latvian
+L_CEDILLA	Ļ\nļ	L with cedilla (ļ/Ļ)	013C	013B	latvian
+N_CEDILLA	Ņ\nņ	N with cedilla (ņ/Ņ)	0146	0145	latvian
+R_CEDILLA	Ŗ\nŗ	R with cedilla (ŗ/Ŗ)	0157	0156	latvian
+S_CEDILLA	Ş\nş	S with cedilla (ş/Ş)	015F	015E	turkish
+T_CEDILLA	Ţ\nţ	T with cedilla (ţ/Ţ)	0163	0162	turkish
+S_COMMA_BELOW	Ș\nș	S with comma below (ș/Ș)	0219	0218	romanian
+T_COMMA_BELOW	Ț\nț	T with comma below (ț/Ț)	021B	021A	romanian
+U_RING	Ů\nů	U with ring above (ů/Ů)	016F	016E	czech
+ETH	Ð\nð	Eth (ð/Ð)	00F0	00D0	icelandic
+THORN	Þ\nþ	Thorn (þ/Þ)	00FE	00DE	icelandic
