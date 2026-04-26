@@ -1,14 +1,18 @@
 # Non-standard/Advanced Firmware Features
 
-* [Non-standard/Advanced Firmware Features](#non-standardadvanced-firmware-features)
-  * [Introduction](#introduction)
-  * [Achordion](#achordion)
-    * [Toggling Achordion](#toggling-achordion)
-    * [Customizing Achordion](#customizing-achordion)
-  * [Caps Word](#caps-word)
-  * [Dual-Function (Mod-Tap) Keys With Modified/Advanced Tap Values](#dual-function-mod-tap-keys-with-modifiedadvanced-tap-values)
-  * [23 + 45 = 67](#23--45--67)
-  * [Output Status](#output-status)
+- [Non-standard/Advanced Firmware Features](#non-standardadvanced-firmware-features)
+  - [Introduction](#introduction)
+  - [Achordion](#achordion)
+    - [Toggling Achordion](#toggling-achordion)
+    - [Customizing Achordion](#customizing-achordion)
+  - [Caps Word](#caps-word)
+  - [Dual-Function (Mod-Tap) Keys With Modified/Advanced Tap Values](#dual-function-mod-tap-keys-with-modifiedadvanced-tap-values)
+  - [23 + 45 = 67](#23--45--67)
+  - [Output Status](#output-status)
+  - [Unicode Language Packs](#unicode-language-packs)
+    - [OS compatibility](#os-compatibility)
+    - [Setting the input mode](#setting-the-input-mode)
+    - [Using the accent keycodes in Vial](#using-the-accent-keycodes-in-vial)
 
 ## Introduction
 
@@ -152,7 +156,7 @@ The advantages of these keys are as follow:
 The `Output Status` key in the `User` tab of Vial is useful for debugging
 purposes.
 
-Binding it in your layout and pressing it will make the Svalboard type out info
+Binding it in your layout and pressing it will make the Svalboard type out information
 about its current state:
 
 ```text
@@ -165,3 +169,77 @@ Achordion: <yes/no>, MH Keys Timer: <current automouse timeout in ms, or -1 for 
 
 ![The "Output Status" key in the "Mouse and Special Keys" -> "Keyboard's custom
 keys" tab of Keybard.](images/kb_output_status_key.png)
+
+## Unicode Language Packs
+
+The Svalboard Vial firmware can expose extra custom Vial keycodes that type
+accented letters for a given language (e.g. `é`, `ñ`, `č`). Because every extra
+keycode takes a slot in Vial's custom-keycode palette — and the total custom
+keycode budget is small — accents are opt-in and compiled in per language.
+
+By default, no accent keycodes are compiled and the Vial palette stays small.
+To enable one or more languages, set the `UNICODE_LANGUAGES` variable when
+building the `vial` keymap. The value is a space-separated list of language
+names:
+
+```bash
+UNICODE_LANGUAGES="french" make svalboard/left:vial
+UNICODE_LANGUAGES="french german spanish" make svalboard/right:vial
+```
+
+Supported language names come from the `languages` column of
+`keyboards/svalboard/keymaps/vial/unicode/unicode_accents.tsv`. Passing an
+unknown name will fail the build and print the full list of valid names.
+Selecting too many languages at once will fail the build with
+`Too many SV_* keycodes: <n> > 64`: pick the subset you actually use.
+
+### OS compatibility
+
+QMK types accents by sending the Unicode codepoint through an OS-specific input
+method. The experience varies significantly by platform:
+
+| OS | Input method | Quality | Setup required |
+|---|---|---|---|
+| macOS | Unicode Hex Input | Excellent — silent, works in all GUI apps | None — auto-detected at connection |
+| Windows | [WinCompose](https://github.com/samhocevar/wincompose) | Excellent — silent, works in all GUI apps | Install WinCompose; tap `SV_UC_WINC` once |
+| Linux | IBus (Ctrl+Shift+U) | Limited — composing sequence is visible while typing | IBus must be running; auto-detected at connection |
+
+**Linux caveat.** The IBus input method types the Unicode codepoint as a visible
+sequence of keystrokes that IBus then replaces with the final character. This is
+an OS-level limitation with no silent alternative in QMK. For smooth accent
+typing on Linux, configure a custom XKB layout at the OS level instead.
+
+**Terminal caveat.** Accent keycodes do not work in terminals on any OS. The
+OS input methods used (Unicode Hex Input, IBus, WinCompose) only function in
+GUI apps.
+
+### Setting the input mode
+
+The firmware auto-detects macOS and Linux at connection time and sets the
+correct input mode. On Windows, auto-detection is not available — tap
+`SV_UC_WINC` once after connecting to activate WinCompose mode.
+
+When compiled with a language pack, three mode-switching keycodes appear in the
+**User** tab of Vial alongside the accent keycodes:
+
+| Keycode | Sets mode for |
+|---|---|
+| `SV_UC_MAC` | macOS |
+| `SV_UC_LINX` | Linux (IBus) |
+| `SV_UC_WINC` | Windows (WinCompose) |
+
+Tap one to override whatever the auto-detection set, or to switch modes when
+using the same keyboard across multiple OSes.
+
+### Using the accent keycodes in Vial
+
+After flashing the firmware, open Vial and go to the **User** tab →
+**Keyboard's custom keys**. The compiled accent keycodes appear there as `SV_*`
+entries (e.g. `SV_E_ACUTE`). Bind them to keys on any layer exactly as you
+would any other custom key.
+
+The firmware build generates the C headers it needs without rewriting the
+tracked Vial definition. To make Vial show named accent keys locally, run
+`keyboards/svalboard/keymaps/vial/unicode/build_sval_unicode.py` with
+`--out-json keyboards/svalboard/keymaps/vial/vial.json`; the resulting diff is
+local — do not commit it upstream unless you are changing the default.
