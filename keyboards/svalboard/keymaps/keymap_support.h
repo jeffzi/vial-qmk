@@ -20,31 +20,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <stdbool.h>
 #include <stdint.h>
 #include "svalboard.h"
-
-enum my_keycodes {
-    SV_LEFT_DPI_INC = QK_KB_0,
-    SV_LEFT_DPI_DEC,
-    SV_RIGHT_DPI_INC,
-    SV_RIGHT_DPI_DEC,
-    SV_LEFT_SCROLL_TOGGLE,
-    SV_RIGHT_SCROLL_TOGGLE,
-    SV_RECALIBRATE_POINTER,
-    SV_MH_CHANGE_TIMEOUTS,
-    SV_CAPS_WORD,
-    SV_AXIS_SCROLL_LOCK,
-    SV_TOGGLE_23_67,
-    SV_TOGGLE_45_67,
-    SV_SNIPER_2,
-    SV_SNIPER_3,
-    SV_SNIPER_5,
-    SV_SCROLL_HOLD,
-    SV_SCROLL_TOGGLE,
-    SV_OUTPUT_STATUS,
-    SV_TOGGLE_AUTOMOUSE,
-    SV_TURBO_SCAN,
-    KC_NORMAL_HOLD = SAFE_RANGE,
-    KC_FUNC_HOLD,
-    SV_SAFE_RANGE, // Keycodes over this are safe on Svalboard.
-};
+#include "sval_shifted_punctuation.h"
 
 #define MH_AUTO_BUTTONS_LAYER (DYNAMIC_KEYMAP_LAYER_COUNT - 1)
