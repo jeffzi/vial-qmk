@@ -105,6 +105,21 @@
 	 "shortName": "Turbo\nScan",
 	 "title": "Change the scan mode of the keyboard.",
 	 "name": "SV_TURBO_SCAN"
+      },
+      {
+        "shortName": ",\n;",
+        "title": "Comma; Semicolon if shifted",
+        "name": "SV_COMMA_SEMICOLON"
+      },
+      {
+        "shortName": ".\n:",
+        "title": "Period; Colon if shifted",
+        "name": "SV_PERIOD_COLON"
+      },
+      {
+        "shortName": "!\n?",
+        "title": "Exclaim; Question if shifted",
+        "name": "SV_EXCLAMATION_QUESTION"
       }
     ],
     "layouts": {

@@ -1,17 +1,17 @@
 # Compiling Custom (Userspace) Firmware/Keymaps For The Svalboard
 
-* [Compiling Custom (Userspace) Firmware/Keymaps For The Svalboard](#compiling-custom-userspace-firmwarekeymaps-for-the-svalboard)
-  * [Warning](#warning)
-  * [Usecases](#usecases)
-  * [Detecting The Svalboard](#detecting-the-svalboard)
-  * [Accessing Svalboard-Specific Keycodes](#accessing-svalboard-specific-keycodes)
-  * [Defining Your Own Custom Keycodes](#defining-your-own-custom-keycodes)
-  * [The Svalboard Keymap](#the-svalboard-keymap)
-    * [The Auto Mouse Button Layer](#the-auto-mouse-button-layer)
-    * [Layer Count](#layer-count)
-    * [Key Layout](#key-layout)
-  * [Hard-coding Toggleable Values](#hard-coding-toggleable-values)
-  * [LTO](#lto)
+- [Compiling Custom (Userspace) Firmware/Keymaps For The Svalboard](#compiling-custom-userspace-firmwarekeymaps-for-the-svalboard)
+  - [Warning](#warning)
+  - [Usecases](#usecases)
+  - [Detecting The Svalboard](#detecting-the-svalboard)
+  - [Accessing Svalboard-Specific Keycodes](#accessing-svalboard-specific-keycodes)
+  - [Defining Your Own Custom Keycodes](#defining-your-own-custom-keycodes)
+  - [The Svalboard Keymap](#the-svalboard-keymap)
+    - [The Auto Mouse Button Layer](#the-auto-mouse-button-layer)
+    - [Layer Count](#layer-count)
+    - [Key Layout](#key-layout)
+  - [Hard-coding Toggleable Values](#hard-coding-toggleable-values)
+  - [LTO](#lto)
 
 ## Warning
 
@@ -71,13 +71,14 @@ use these in your `keymap.c`, include:
 in your `keymap.c`.
 
 For a full list of available codes, please look in
-[keymap_support.h](../keymaps/keymap_support.h) at the enum `my_keycodes`.
+[sval_keycodes.h](../keymaps/sval_keycodes.h) at the enum `my_keycodes`.
 
 Note that you may need to add to your `rules.mk` to pull this in:
 
 ```makefile
 VPATH += keyboards/svalboard/keymaps
 SRC += keymap_support.c
+SRC += sval_shifted_punctuation.c
 ```
 
 ## Defining Your Own Custom Keycodes

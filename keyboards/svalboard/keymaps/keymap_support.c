@@ -322,6 +322,8 @@ bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
     // Abort additional processing if userspace code did
     if (!process_record_user(keycode, record)) { return false;}
 
+    if (!process_sval_shifted_punctuation(keycode, record)) { return false; }
+
     // We are in a mod tap, with a KC_TRANSPARENT, lets make it transparent...
     if (IS_QK_MOD_TAP(keycode) && ((keycode & 0xFF) == KC_TRANSPARENT) &&
         record->tap.count > 0 && !in_mod_tap &&

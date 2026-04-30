@@ -20,46 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <stdbool.h>
 #include <stdint.h>
 #include "svalboard.h"
-
-enum my_keycodes {
-    SV_LEFT_DPI_INC = QK_KB_0,
-    SV_LEFT_DPI_DEC,
-    SV_RIGHT_DPI_INC,
-    SV_RIGHT_DPI_DEC,
-    SV_LEFT_SCROLL_TOGGLE,
-    SV_RIGHT_SCROLL_TOGGLE,
-    SV_RECALIBRATE_POINTER,
-    SV_MH_CHANGE_TIMEOUTS,
-    SV_CAPS_WORD,
-    SV_AXIS_SCROLL_LOCK,
-    SV_TOGGLE_23_67,
-    SV_TOGGLE_45_67,
-    SV_SNIPER_2,
-    SV_SNIPER_3,
-    SV_SNIPER_5,
-    SV_SCROLL_HOLD,
-    SV_SCROLL_TOGGLE,
-    SV_OUTPUT_STATUS,
-    SV_TOGGLE_AUTOMOUSE,
-    SV_TURBO_SCAN,
-#ifdef SVALBOARD_UNICODE_ENABLE
-    SV_UC_LINX,
-    SV_UC_MAC,
-    SV_UC_WINC,
-    SV_UNICODE_MODE_LAST = SV_UC_WINC,
-#endif
-};
-
-#ifdef SVALBOARD_UNICODE_ENABLE
-// Accent keycodes are Vial-keymap-only and generated from UNICODE_LANGUAGES.
-#    include "sval_unicode_keycodes.h"
-#endif
-
-enum svalboard_user_keycodes {
-    KC_NORMAL_HOLD = SAFE_RANGE,
-    KC_FUNC_HOLD,
-    SV_SAFE_RANGE, // Keycodes over this are safe on Svalboard.
-};
+#include "sval_shifted_punctuation.h"
 
 _Static_assert((uint16_t)SV_LEFT_DPI_INC == (uint16_t)QK_KB_0, "Vial custom keycodes must start in the keyboard keycode range.");
 #ifdef SVAL_UNICODE_HAS_ACCENTS

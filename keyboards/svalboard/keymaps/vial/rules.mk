@@ -5,6 +5,8 @@ VIAL_INSECURE ?= yes
 STENO_ENABLE = yes
 STENO_PROTOCOL = geminipr
 
+SRC += ../sval_shifted_punctuation.c
+
 # Unicode accent language packs.
 # Space-separated list of languages whose accented letters should ship as
 # custom Vial keycodes. Empty = no accent keycodes compiled in (smallest
