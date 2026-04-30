@@ -23,6 +23,72 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <stdint.h>
 #include "svalboard.h"
 
+#ifdef SVALBOARD_UNICODE_ENABLE
+#    include "action_util.h"
+#    include "sval_unicode.h"
+#    include "unicodemap.h"
+#    include "unicode.h"
+
+static bool sval_unicode_binding_for_keycode(uint16_t keycode, sval_unicode_binding_t *binding) {
+  if (keycode >= SV_UNICODE_ACCENT_FIRST && keycode <= SV_UNICODE_ACCENT_LAST) {
+    *binding = sval_unicode_binding((uint8_t)(keycode - SV_UNICODE_ACCENT_FIRST));
+    return true;
+  }
+
+  return false;
+}
+
+static uint8_t sval_unicode_active_mods(void) {
+  uint8_t mods = get_mods() | get_weak_mods();
+
+#ifndef NO_ACTION_ONESHOT
+  mods |= get_oneshot_mods();
+#endif
+
+  return mods;
+}
+
+bool process_detected_host_os_user(os_variant_t os) {
+  uint8_t input_mode = 0;
+
+  if (sval_unicode_input_mode_for_os(os, &input_mode)) {
+    set_unicode_input_mode(input_mode);
+  }
+
+  return true;
+}
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+  if (record->event.pressed) {
+    switch (keycode) {
+      case SV_UC_LINX: set_unicode_input_mode(UNICODE_MODE_LINUX);      return false;
+      case SV_UC_MAC:  set_unicode_input_mode(UNICODE_MODE_MACOS);      return false;
+      case SV_UC_WINC: set_unicode_input_mode(UNICODE_MODE_WINCOMPOSE); return false;
+    }
+  }
+
+  sval_unicode_binding_t binding;
+  if (!sval_unicode_binding_for_keycode(keycode, &binding)) {
+    return true;
+  }
+
+  if (!record->event.pressed) {
+    return false;
+  }
+
+  const uint8_t active_mods = sval_unicode_active_mods();
+
+#ifndef NO_ACTION_ONESHOT
+  del_oneshot_mods(MOD_MASK_SHIFT);
+#endif
+
+  const bool shift_active = (active_mods & MOD_MASK_SHIFT) != 0;
+  const bool caps_lock_active = host_keyboard_led_state().caps_lock;
+  register_unicodemap(sval_unicode_pair_index(binding, shift_active, caps_lock_active));
+  return false;
+}
+#endif
+
 layer_state_t default_layer_state_set_user(layer_state_t state) {
   sval_set_active_layer(0, false);
   return state;

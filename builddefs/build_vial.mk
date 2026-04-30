@@ -36,7 +36,9 @@ ifeq ($(strip $(QMK_SETTINGS)), yes)
 endif
 
 # Generate Vial layout definition header from JSON
+VIAL_JSON ?= $(KEYMAP_PATH)/vial.json
+
 $(QUANTUM_DIR)/vial.c: $(INTERMEDIATE_OUTPUT)/src/vial_generated_keyboard_definition.h
 
-$(INTERMEDIATE_OUTPUT)/src/vial_generated_keyboard_definition.h: $(KEYMAP_PATH)/vial.json
-	python3 util/vial_generate_definition.py $(KEYMAP_PATH)/vial.json $(INTERMEDIATE_OUTPUT)/src/vial_generated_keyboard_definition.h
+$(INTERMEDIATE_OUTPUT)/src/vial_generated_keyboard_definition.h: $(VIAL_JSON)
+	python3 util/vial_generate_definition.py $(VIAL_JSON) $(INTERMEDIATE_OUTPUT)/src/vial_generated_keyboard_definition.h
